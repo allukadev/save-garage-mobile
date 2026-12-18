@@ -1,0 +1,14 @@
+# render.yaml — Free Render.com Web Service blueprint for Save Garage (mobile/web hosted)
+services:
+  - type: web
+    name: save-garage
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: SAVEGARAGE_HOSTED
+        value: "1"
+      - key: SAVEGARAGE_NO_BROWSER
+        value: "1"
+      - key: SAVEGARAGE_DATA
+        value: /tmp/savegarage-data

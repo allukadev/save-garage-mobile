@@ -1,0 +1,19 @@
+{
+  "name": "Save Garage",
+  "short_name": "Save Garage",
+  "description": "Story saves editor for GTA VI on PS5 and Xbox, usable from your phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100f27",
+  "theme_color": "#100f27",
+  "icons": [
+    {
+      "src": "art/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

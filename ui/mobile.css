@@ -1,0 +1,164 @@
+/* ui/mobile.css — Mobile & tablet responsive adjustments (CSS / browser / iOS & Android). Desktop layouts unchanged. */
+
+html, body {
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --sg-gutter: max(0.875rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+
+  /* Compact masthead for small screens, clear of notch/status bar */
+  .mast {
+    min-height: auto;
+    gap: var(--sg-space-4);
+    padding-top: max(var(--sg-space-4), env(safe-area-inset-top, 0px));
+    padding-inline: var(--sg-gutter);
+  }
+  .mast-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sg-space-3);
+  }
+  .brand img { height: 24px; }
+  .brand-sub { font-size: 0.78rem; }
+
+  /* Scrollable single-row utility rail on phone so pills never eat half the screen */
+  .mast-side {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 0.4rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mast-side::-webkit-scrollbar { display: none; }
+  .mast-side > * { flex: 0 0 auto; }
+  .mast-pill .mast-pill-label,
+  .mast-pill .find-kbd { display: none; }
+  .mast-pill {
+    padding-inline: 0.65rem;
+    min-height: 36px;
+  }
+  .status {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  /* Horizon step rail: horizontal scroll with snap instead of squished 6 columns */
+  .route {
+    padding-bottom: 1.15rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .route::-webkit-scrollbar { display: none; }
+  .steps {
+    display: flex;
+    gap: 0.25rem;
+    min-width: max-content;
+  }
+  .steps li {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+  }
+  .step {
+    font-size: 1rem;
+    padding: 0.35rem 0.65rem 0.6rem;
+    min-height: 44px;
+  }
+
+  /* Main content & panels */
+  main {
+    width: calc(100% - 2 * var(--sg-gutter));
+    padding-block: var(--sg-space-4) var(--sg-space-7);
+  }
+  .title-card { margin-bottom: var(--sg-space-4); }
+  .title-card h1 { font-size: clamp(1.5rem, 6.5vw, 2.2rem); max-width: 100%; }
+  .title-card p { font-size: 0.95rem; }
+
+  .panel { padding: var(--sg-space-3); }
+  .field { grid-template-columns: minmax(0, 1fr); }
+  .field .inputs, .cell { min-width: 0; }
+  .cell input[type="number"],
+  .cell.wide input[type="number"],
+  .cell.narrow input[type="number"],
+  input[type="search"],
+  input.ip,
+  select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Action rows and pending bar */
+  .row { gap: var(--sg-space-2); }
+  .row > .btn.primary { flex: 1 1 100%; }
+
+  .pending {
+    padding-bottom: max(var(--sg-space-3), env(safe-area-inset-bottom, 0px));
+    padding-inline: var(--sg-gutter);
+    max-height: 75vh;
+    max-height: 75dvh;
+    overscroll-behavior: contain;
+  }
+
+  .edit-nav .sections {
+    scroll-padding-inline: 0.5rem;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .edit-nav .round { min-height: 44px; }
+
+  /* Dialogs / modals fit comfortably on phone viewports */
+  dialog {
+    max-width: calc(100vw - 1.25rem);
+    max-height: 88dvh;
+    width: calc(100vw - 1.25rem);
+    margin: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Toast clears bottom safe-area */
+  .toast {
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 2rem);
+  }
+
+  /* Footer stacks cleanly */
+  .foot {
+    padding-inline: var(--sg-gutter);
+    padding-bottom: max(var(--sg-space-5), env(safe-area-inset-bottom, 0px));
+  }
+  .foot-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sg-space-3);
+  }
+}
+
+@media (max-width: 760px) and (pointer: coarse) {
+  /* Keep text entry legible and avoid automatic input zoom on iPhone Safari. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea {
+    font-size: max(16px, 1rem);
+  }
+  .btn, .mast-pill, .toggle, .lang select {
+    min-height: 44px;
+  }
+  .btn.small {
+    min-height: 40px;
+  }
+}
+
+/* Standalone PWA mode (installed on Home Screen) */
+@media (display-mode: standalone) {
+  .mast {
+    padding-top: max(var(--sg-space-4), env(safe-area-inset-top, 0px));
+  }
+}
